@@ -271,10 +271,11 @@ function catalog(other){
  list.querySelectorAll('nav a')[Number(other)].setAttribute('aria-current','page');
  const table=list.querySelector('table');
  if(other)table.className='other';
- let col=other?-1:2,dir=other?1:-1;
+ const typeOrder=["Equip","Trap","Magic","Ritual"];
+ let col=other?1:2,dir=other?1:-1;
  const labels=other?['Card','Type']:['Card','Type','ATK','DEF'];
  function draw(){
-  cards.sort((a,b)=>dir*(col<0?a-b:col<2?C[a][col].localeCompare(C[b][col]):C[a][col]-C[b][col])||a-b);
+  cards.sort((a,b)=>dir*(other&&col===1?typeOrder.indexOf(kind(a))-typeOrder.indexOf(kind(b)):col<2?C[a][col].localeCompare(C[b][col]):C[a][col]-C[b][col])||a-b);
   table.tHead.innerHTML='<tr>'+labels.map((label,k)=>'<th scope="col"'+(k===col?' aria-sort="'+(dir===1?'ascending':'descending')+'"':'')+'><button>'+label+' '+(k!==col?'↕':dir===1?'↑':'↓')+'</button></th>').join('')+'</tr>';
   table.tBodies[0].innerHTML=cards.map(i=>'<tr><td><a href="#'+i+'">'+portrait(i)+'<div>'+esc(key(i))+'<small>'+num(i)+'</small></div></a></td><td>'+typeIcon(kind(i))+esc(kind(i))+'</td>'+(other?'':'<td>'+C[i][2]+'</td><td>'+C[i][3]+'</td>')+'</tr>').join('');
   table.tHead.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{dir=col===k?-dir:k<2?1:-1;col=k;draw();table.tHead.querySelectorAll('button')[k].focus({preventScroll:true})});

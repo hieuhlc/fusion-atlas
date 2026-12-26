@@ -77,6 +77,7 @@ details[open].one-rule>summary .desc{display:none}
 .drops td span{display:block;font-size:12px;color:var(--muted);font-weight:400}
 .drops .zero{color:#9995a4}
 .drop-note{font-size:12px;color:var(--muted);margin-top:6px}
+.drop-note:empty{display:none}
 .drop-note button{color:var(--purple);font-weight:600;margin-right:14px;padding:5px 0}
 @media(max-width:520px){.drops{font-size:13px}.drops th,.drops td{padding:6px 1px}.drops th{font-size:12px}.drops td span{font-size:11px}.drops th:first-child,.drops td:first-child{width:36%}.drops th button span{display:block}}
 a.primary{width:fit-content;max-width:100%;color:var(--purple);text-decoration:none}
@@ -252,7 +253,7 @@ function dropPanel(id,entries,deck=false,byAttack=false){
   panel.innerHTML='<table aria-label="'+(deck?'Deck cards and selection weights':'Drop chances by rank')+'"><thead><tr>'+headings.join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>'+
    '<div class="drop-note">'+(!entries&&sources.length>3?'<button class="expand" aria-expanded="'+all+'">'+(all?'Show fewer':'All '+sources.length+' opponents')+'</button>':'')+
    (sort!==null?'<button class="reset-sort">'+(deck?'Highest weight first':'Best rate first')+'</button>':'')+
-   (deck?'Deck selection weights out of 2,048.':'FM Atlas 5 Card · Chance of at least one copy in five independent draws. Fractions show the rate per draw.')+'</div>';
+   (deck?'Deck selection weights out of 2,048.':'')+'</div>';
   for(const btn of panel.querySelectorAll('[data-sort]'))btn.onclick=()=>{
    const k=Number(btn.dataset.sort);
    dir=sort===k?-dir:k===-1?1:-1;sort=k;draw(all);

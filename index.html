@@ -234,7 +234,7 @@ function dropPanel(id,entries,deck=false,byAttack=false){
   panel.innerHTML='<table aria-label="'+(deck?'Deck cards and selection weights':'Drop chances by rank')+'"><thead><tr>'+headings.join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>'+
    '<div class="drop-note">'+(!entries&&sources.length>3?'<button class="expand" aria-expanded="'+all+'">'+(all?'Show fewer':'All '+sources.length+' opponents')+'</button>':'')+
    (sort!==null?'<button class="reset-sort">'+(deck?'Highest weight first':'Best rate first')+'</button>':'')+
-   (deck?'Deck selection weights out of 2,048.':'Draft · Chance of at least one copy in five independent draws. Fractions show the rate per draw.')+'</div>';
+   (deck?'Deck selection weights out of 2,048.':'FM Atlas 5 Card · Chance of at least one copy in five independent draws. Fractions show the rate per draw.')+'</div>';
   for(const btn of panel.querySelectorAll('[data-sort]'))btn.onclick=()=>{
    const k=Number(btn.dataset.sort);
    dir=sort===k?-dir:k===-1?1:-1;sort=k;draw(all);
@@ -244,7 +244,7 @@ function dropPanel(id,entries,deck=false,byAttack=false){
   if(expand)expand.onclick=()=>draw(!all);
   if(reset)reset.onclick=()=>{sort=null;draw(all)};
  }
- if(sources.length)draw(!!entries);else if(entries)panel.textContent='No cards in this group.';else panel.textContent='No opponent drops this card in the current draft.';
+ if(sources.length)draw(!!entries);else if(entries)panel.textContent='No cards in this group.';else panel.textContent='No opponent drops this card in FM Atlas 5 Card.';
  return panel
 }
 function load(){
